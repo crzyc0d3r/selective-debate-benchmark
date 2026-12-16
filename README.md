@@ -24,20 +24,7 @@ To supply a new transcript and allow up to three revision rounds, run `python -m
 
 The validation split selects among strict majority (3), supermajority (4) and unanimity (5). The highest accuracy wins, with ties settled by fewer calls and then the lower threshold. The benchmark fixes that choice before scoring the test set.
 
-```mermaid
-flowchart TD
-    V["Validation cases"] --> C["Compare three thresholds"]
-    C --> P["Select P"]
-    P --> S["Selective replay"]
-    T["Unlabeled test traces"] --> S
-    T --> B["Vote and fixed replay"]
-    T --> O["Oracle diagnostic"]
-    K["Test answer key"] --> O
-    K --> R["Score decisions"]
-    S --> R
-    B --> R
-    O --> R
-```
+![Validation selects a debate threshold. Three policies replay test traces, while the answer key is reserved for scoring and an oracle diagnostic.](docs/architecture.svg)
 
 ## Read the results
 
