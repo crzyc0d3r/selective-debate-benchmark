@@ -1,0 +1,18 @@
+{
+  "validation": [
+    {"id":"v-plurality","rounds":["AABBC","BBBBA","BBBBB"],"verifier":true,"truth":"B"},
+    {"id":"v-fragile","rounds":["CCCBB","BBBBC","BBBBB"],"verifier":true,"truth":"B"},
+    {"id":"v-stable","rounds":["DDDDA","AAADD","AAAAA"],"verifier":true,"truth":"D"},
+    {"id":"v-unanimous","rounds":["CCCCC","CCCCC","CCCCC"],"verifier":true,"truth":"C"},
+    {"id":"v-blind","rounds":["AABBC","BBBBA","BBBBB"],"verifier":false,"truth":"A"}
+  ],
+  "test": [
+    {"id":"strong-then-wrong","rounds":["AAAAB","BBBAA","BBBBB"],"verifier":true,"truth":"A"},
+    {"id":"split-corrected","rounds":["ABABC","ABBBB","AAAAA"],"verifier":true,"truth":"B"},
+    {"id":"late-correction","rounds":["AACCC","CAAAC","AAAAC"],"verifier":true,"truth":"A"},
+    {"id":"missing-verifier","rounds":["CCDBD","DDDCC","DDDDD"],"verifier":false,"truth":"C"},
+    {"id":"stable-error","rounds":["FFFFE","FEEEE","EEEEE"],"verifier":true,"truth":"E"},
+    {"id":"truncated","rounds":["CDECD"],"verifier":true,"truth":"C"},
+    {"id":"early-error","rounds":["ABABC","BCBBB","BBAAA"],"verifier":true,"truth":"A"}
+  ]
+}
