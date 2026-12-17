@@ -21,7 +21,7 @@ To supply a new transcript and allow up to three revision rounds, run `python -m
 
 - **Vote** takes the most common initial answer. Ties go to the alphabetically first option.
 - **Fixed** uses every available revision up to the limit. All five seats revise simultaneously.
-- **Selective** requires an independent verifier signal before it permits any revisions. For eligible cases it stops as soon as the leading option has at least P supporters, including on the initial vote. The signal indicates that a trusted check is available. The policy never receives the correct answer.
+- **Selective** requires an independent verifier signal before it permits any revisions. For eligible cases it stops as soon as the leading option has at least $`P`$ supporters, including on the initial vote. The signal indicates that a trusted check is available. The policy never receives the correct answer.
 - **Oracle-only** sees the answer key and freezes correct seats across rounds. This is a diagnostic with privileged information. Each frozen seat costs zero additional calls.
 
 The validation split selects among strict majority (3), supermajority (4) and unanimity (5). The highest accuracy wins, with ties settled by fewer calls and then the lower threshold. The benchmark fixes that choice before scoring the test set.
@@ -30,7 +30,7 @@ The validation split selects among strict majority (3), supermajority (4) and un
 
 ## Read the results
 
-The included validation cases select P = 4. The following counts come from seven synthetic test cases with the default limit. A correction changes an initially wrong decision to a correct one. A harmful flip does the reverse. Calls count individual agent responses including the initial five.
+The included validation cases select $`P = 4`$. The following counts come from seven synthetic test cases with the default limit. A correction changes an initially wrong decision to a correct one. A harmful flip does the reverse. Calls count individual agent responses including the initial five.
 
 | Policy | Correct | Corrections | Harmful flips | Calls |
 |---|---:|---:|---:|---:|
@@ -60,7 +60,7 @@ Use a JSON object with nonempty `validation` and `test` arrays. Assign unique ID
 
 Three standalone operational scenarios in `use_cases/` exercise `debate.policies` (`Trace`, `Decision`, `tally`, `replay`, `oracle_only`) and `debate.benchmark` (`Case`, `Score`, `calibrate`, `score`, `benchmark`) end to end. Like `debate/traces.json`, all three use-case datasets are **synthetic, seeded operational simulations** built from archetype-sampled five-agent ballot traces modeling realistic selective-debate regimes (useful corrections, herd-pressure flips, missing verifiers, persistent disagreement, and truncated timeouts) rather than empirical production logs:
 
-1. **Clinical Triage & Lab-Verifier Gate Routing** (`use_cases/clinical_triage_routing.py`): Five diagnostic agents assign emergency acuity codes (`A`–`E`) with acuity-aligned symptom clusters. Encounters with structured lab panels (`verifier=True`) trigger selective revision rounds when split, while unstructured intake-only encounters (`verifier=False`) halt at round 0 (`no verifier`). Calibrates `P` on a held-out validation cohort, verifies test-label non-leakage, compares against vote, fixed, verifier-disabled, and ungated ablations, computes cost/latency/flip savings and oracle headroom, and ranks encounters by observable clinician escalation risk.
+1. **Clinical Triage & Lab-Verifier Gate Routing** (`use_cases/clinical_triage_routing.py`): Five diagnostic agents assign emergency acuity codes (`A`–`E`) with acuity-aligned symptom clusters. Encounters with structured lab panels (`verifier=True`) trigger selective revision rounds when split, while unstructured intake-only encounters (`verifier=False`) halt at round 0 (`no verifier`). Calibrates $`P`$ on a held-out validation cohort, verifies test-label non-leakage, compares against vote, fixed, verifier-disabled, and ungated ablations, computes cost/latency/flip savings and oracle headroom, and ranks encounters by observable clinician escalation risk.
 2. **CI Failure Triage with Round-Limit Sweep & Timeout Handling** (`use_cases/ci_flaky_triage.py`): Five incident-triage agents classify CI build failures (`A`–`E`) across reproducible test suites (`verifier=True`), non-deterministic infra outages (`verifier=False`), late round-3 recoveries, and slow-agent timeouts (`len(rounds) < 3`, triggering `trace exhausted`). Sweeps revision caps `limits=(0, 1, 2, 3)` to expose the `limit=2` vs. `limit=3` accuracy-cost frontier, reports stopping-reason distributions (`initial vote`, `consensus`, `no verifier`, `round limit`, `trace exhausted`), compares against verifier-disabled and ungated ablations, and ranks failure categories and runs by harmful-flip exposure.
 3. **Multi-Queue Compliance Governance & Call-Budget Calibration** (`use_cases/compliance_queue_audit.py`): Multi-tenant review queues (`payments_fraud`, `aml_screening`, `content_policy`, `kyc_onboarding`) with heterogeneous verifier coverage, per-queue call budgets (`max_calls`), and accuracy SLAs (`min_accuracy`). Calibrates each queue independently on disjoint splits, evaluates all three stopping criteria (`majority=3`, `supermajority=4`, `unanimity=5`) against budget and SLA constraints, verifies non-leakage and oracle separation, and ranks queues by materiality-weighted, volume-normalized governance priority.
 
@@ -79,7 +79,7 @@ python -m use_cases --json --seed 42
 - **`fixed_debate`**: synchronous debate up to the round limit, ignoring the verifier signal.
 - **`selective_direct`**: direct test-split selective replay using calibrated thresholds (for apples-to-apples latency/memory comparison against the other direct replay baselines, separate from full-workflow calibration and ranking overhead).
 - **`selective_no_verifier`**: sanity ablation forcing `verifier=False` on every trace, verifying collapse to round-0 voting (`no verifier` stopping reason; identical answers, accuracy, and call counts to `vote_only`).
-- **`selective_ungated`**: controlled test-split ablation forcing `verifier=True` on every test trace while holding `P` fixed at the verifier-calibrated threshold, directly isolating the contribution of the verifier gate from threshold-`P` early stopping.
+- **`selective_ungated`**: controlled test-split ablation forcing `verifier=True` on every test trace while holding $`P`$ fixed at the verifier-calibrated threshold, directly isolating the contribution of the verifier gate from early stopping at threshold $`P`$.
 
 ```sh
 python -m benchmarks.bench_use_cases --runs 20 --seed 42
@@ -88,7 +88,7 @@ python -m benchmarks.bench_use_cases --runs 20 --seed 42 --json
 
 Results from `python -m benchmarks.bench_use_cases --runs 20 --seed 42 --json` (timings measure the full Python workflow including validation calibration, replay, non-leakage verification, and ranking; call counts reflect total five-agent inference calls on the test split):
 
-| Use Case | Test Cases | Calibrated P | Selective Acc | Vote Acc | Fixed Acc | Ungated Acc | No-Verifier Acc | Oracle Acc | Selective vs Fixed Calls | Flips Avoided (vs Fixed / Ungated) | Mean ms | P95 ms | Peak KB |
+| Use Case | Test Cases | Calibrated $`P`$ | Selective Acc | Vote Acc | Fixed Acc | Ungated Acc | No-Verifier Acc | Oracle Acc | Selective vs Fixed Calls | Flips Avoided (vs Fixed / Ungated) | Mean ms | P95 ms | Peak KB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `clinical_triage_routing` | 48 | 4 | 89.6% | 52.1% | 56.2% | 70.8% | 52.1% | 100.0% | 375 vs 700 (-46.4%) | 15 / 9 | 5.866 | 5.956 | 103.1 |
 | `ci_flaky_triage` (`limit=2`) | 50 | 4 | 90.0% | 40.0% | 48.0% | 72.0% | 40.0% | 100.0% | 420 vs 695 (-39.6%) | 16 / 9 | 15.251 | 15.413 | 170.8 |
@@ -104,7 +104,7 @@ Direct test-split replay baselines (`--runs 20 --seed 42`, with pre-constructed 
 | `ci_flaky_triage` | 0.170 (6.6) | 0.363 (6.6) | 0.257 (6.6) | 0.180 (6.6) | 0.277 (6.6) |
 | `compliance_queue_audit` | 0.491 (17.4) | 1.039 (17.4) | 0.647 (17.5) | 0.516 (17.5) | 0.709 (17.5) |
 
-Across ten independent seeds (`seed=0..9`) on these synthetic cohorts, selective debate strictly outperforms `vote_only`, `fixed_debate`, `selective_no_verifier`, and `selective_ungated` in accuracy on all 30 runs while using fewer agent calls than fixed debate and avoiding harmful flips relative to both fixed debate and ungated selective debate. Observed per-seed call reductions versus fixed debate span **14.5%–55.6%** overall: `clinical_triage_routing` saves **14.5%–52.1%** (mean **44.0%**; `seed=5` calibrates `P=5` on validation for 14.5% call savings while the other nine seeds calibrate `P=4` and save **44.8%–52.1%**), `ci_flaky_triage` (`limit=2`) saves **30.1%–48.2%** (mean **38.7%**; `limit=3` strictly improves accuracy over `limit=2` on all 10 seeds), and `compliance_queue_audit` saves **42.8%–55.6%** (mean **51.7%**).
+Across ten independent seeds (`seed=0..9`) on these synthetic cohorts, selective debate strictly outperforms `vote_only`, `fixed_debate`, `selective_no_verifier`, and `selective_ungated` in accuracy on all 30 runs while using fewer agent calls than fixed debate and avoiding harmful flips relative to both fixed debate and ungated selective debate. Observed per-seed call reductions versus fixed debate span **14.5%–55.6%** overall: `clinical_triage_routing` saves **14.5%–52.1%** (mean **44.0%**; `seed=5` calibrates $`P = 5`$ on validation for 14.5% call savings while the other nine seeds calibrate $`P = 4`$ and save **44.8%–52.1%**), `ci_flaky_triage` (`limit=2`) saves **30.1%–48.2%** (mean **38.7%**; `limit=3` strictly improves accuracy over `limit=2` on all 10 seeds), and `compliance_queue_audit` saves **42.8%–55.6%** (mean **51.7%**).
 
 ## Code map
 
@@ -112,7 +112,7 @@ Across ten independent seeds (`seed=0..9`) on these synthetic cohorts, selective
 |---|---|
 | `debate/__init__.py` | Declares the replay package. |
 | `debate/policies.py` | Validates ballots, makes decisions and isolates oracle logic. |
-| `debate/benchmark.py` | Reads the two splits, checks IDs, calibrates P and computes scores. |
+| `debate/benchmark.py` | Reads the two splits, checks IDs, calibrates $`P`$ and computes scores. |
 | `debate/traces.json` | Supplies the reproducible validation and test examples. |
 | `debate/__main__.py` | Parses CLI options and prints aggregate and per-case results. |
 | `docs/architecture.svg` | Architecture diagram illustrating validation calibration, replay policies, and oracle separation. |

@@ -1,47 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="714" viewBox="0 0 960 714" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="799" viewBox="0 0 960 799" role="img" aria-labelledby="title description">
   <title id="title">Validation selects a debate threshold. Three policies replay test traces, while the answer key is reserved for scoring and an oracle diagnostic.</title>
   <desc id="description">Select a threshold on validation data and freeze it. Replay the same unlabeled test examples with an initial vote, fixed rounds and selective debate. Use the answer key for scoring and for a separate oracle comparison that locks correct answers. Compare accuracy and cost.</desc>
-  <defs>
-    <style>
-      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
-      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
-      .neutral {color:var(--line)} .ink {color:var(--end)}
-      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
-      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
-      .return {stroke-dasharray:7 7}
-      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
-      .well {fill:currentColor;fill-opacity:.1}
-      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
-      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
-      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
-      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
-      @media (prefers-color-scheme: dark) {
-        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
-        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
-      }
-    </style>
-    <g id="scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
-    <g id="tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
-    <g id="list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
-    <g id="loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
-    <g id="filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
-    <g id="bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
-    <g id="eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
-  </defs>
-  <rect class="page outline" x="1" y="1" width="958" height="712" rx="24"/>
-  <g class="neutral"><path d="M480 95V129" class="line"/><path d="M474 125h12l-6 10Z" fill="currentColor"/></g>
-  <g class="green"><path d="M480 227V236q0 10 -10 10H214q-10 0 -10 10V261" class="line"/><path d="M198 257h12l-6 10Z" fill="currentColor"/></g>
-  <g class="blue"><path d="M480 227V261" class="line"/><path d="M474 257h12l-6 10Z" fill="currentColor"/></g>
-  <g class="violet"><path d="M480 227V236q0 10 10 10H746q10 0 10 10V261" class="line"/><path d="M750 257h12l-6 10Z" fill="currentColor"/></g>
-  <g class="green"><path d="M204 425V434q0 10 10 10H470q10 0 10 10V459" class="line"/><path d="M474 455h12l-6 10Z" fill="currentColor"/></g>
-  <g class="blue"><path d="M480 425V459" class="line"/><path d="M474 455h12l-6 10Z" fill="currentColor"/></g>
-  <g class="violet"><path d="M756 425V434q0 10 -10 10H490q-10 0 -10 10V459" class="line"/><path d="M474 455h12l-6 10Z" fill="currentColor"/></g>
-  <g class="neutral"><path d="M480 557V591" class="line"/><path d="M474 587h12l-6 10Z" fill="currentColor"/></g>
-  <g class="ink"><rect class="box" x="162" y="26" width="636" height="68" rx="34"/><circle class="well" cx="208" cy="60" r="27"/><use xlink:href="#scale" transform="translate(191 43) scale(0.71)"/><text x="511" y="68" class="main" font-size="24.7" >Compare three thresholds on validation data</text></g>
-  <g class="green"><rect class="box" x="95" y="138" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="182" r="27"/><use xlink:href="#tune" transform="translate(124 165) scale(0.71)"/><text x="511" y="178" class="title" font-size="23" >Freeze the selected threshold</text><text x="511" y="204" class="body" font-size="19" >Pass unlabeled test traces to the three replay policies.</text></g>
-  <g class="green"><rect class="box" x="75" y="270" width="258" height="154" rx="16"/><use xlink:href="#list" transform="translate(186 284) scale(0.75)"/><text x="204" y="351" class="mini" font-size="21" >Initial vote</text><text x="204" y="377" class="body" font-size="19" >Use the independent</text><text x="204" y="401" class="body" font-size="19" >first-round ballots.</text></g>
-  <g class="blue"><rect class="box" x="351" y="270" width="258" height="154" rx="16"/><use xlink:href="#loop" transform="translate(462 284) scale(0.75)"/><text x="480" y="351" class="mini" font-size="21" >Fixed debate</text><text x="480" y="377" class="body" font-size="19" >Replay the fixed</text><text x="480" y="401" class="body" font-size="19" >number of rounds.</text></g>
-  <g class="violet"><rect class="box" x="627" y="270" width="258" height="154" rx="16"/><use xlink:href="#filter" transform="translate(738 284) scale(0.75)"/><text x="756" y="351" class="mini" font-size="21" >Selective debate</text><text x="756" y="377" class="body" font-size="19" >Use the selected threshold</text><text x="756" y="401" class="body" font-size="19" >to decide when to stop.</text></g>
-  <g class="blue"><rect class="box" x="128" y="468" width="704" height="88" rx="16"/><circle class="well" cx="174" cy="512" r="27"/><use xlink:href="#bars" transform="translate(157 495) scale(0.71)"/><text x="511" y="508" class="title" font-size="23" >Score decisions against the test key</text><text x="511" y="534" class="body" font-size="19" >Measure both accuracy and cost on the same examples.</text></g>
-  <g class="ink"><rect class="box" x="95" y="600" width="770" height="88" rx="34"/><circle class="well" cx="141" cy="644" r="27"/><use xlink:href="#eye" transform="translate(124 627) scale(0.71)"/><text x="511" y="640" class="main" font-size="25" >Oracle diagnostic</text><text x="511" y="666" class="body" font-size="18.9" >Separately replay with the key to show the effect of locking correct answers.</text></g>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; fill: #f1f5fc; font-weight: 700; letter-spacing: -.3px; }
+    .hero { fill: currentColor; font-weight: 700; letter-spacing: -.6px; }
+    .detail { fill: #c0cfe2; font-weight: 400; letter-spacing: 0; }
+    .inverse { fill: #10213a; }
+    .label { fill: currentColor; font-weight: 600; letter-spacing: 0; }
+    .line,.glyph { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .return { stroke-dasharray: 8 8; }
+    .inverse.detail { fill: #253c59; }
+    .page { fill: #101b2a; } .tag {fill: currentColor;}
+  </style>
+  <rect x="1" y="1" width="958" height="797" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <g color="#c1d4ea"><path d="M480 95V129" class="line"/><path d="M474 125h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#57e0cb"><path d="M480 227V236q0 10 -10 10H214q-10 0 -10 10V261" class="line"/><path d="M198 257h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#8eb5ff"><path d="M480 227V261" class="line"/><path d="M474 257h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#8eb5ff"><path d="M480 227V236q0 10 10 10H746q10 0 10 10V261" class="line"/><path d="M750 257h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#57e0cb"><path d="M204 510V519q0 10 10 10H470q10 0 10 10V544" class="line"/><path d="M474 540h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#8eb5ff"><path d="M480 510V544" class="line"/><path d="M474 540h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#8eb5ff"><path d="M756 510V519q0 10 -10 10H490q-10 0 -10 10V544" class="line"/><path d="M474 540h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#c1d4ea"><path d="M480 642V676" class="line"/><path d="M474 672h12l-6 10Z" fill="currentColor"/></g>
+  <g color="#dae8fa"><rect x="162" y="26" width="636" height="68" rx="34" fill="#dae8fa" stroke="#dae8fa" stroke-width="1.7"/><g transform="translate(189 41) scale(0.950)" stroke="#12b69e" fill="none" stroke-linecap="round" stroke-width="3.7"><path d="M3 16v8m7-15v22m7-27v32m7-23v14m7-20v26m7-18v10"/></g><text x="518" y="68" class="inverse" font-size="24.12">Compare three thresholds on validation data</text></g>
+  <g color="#57e0cb"><rect x="95" y="138" width="770" height="88" rx="15" fill="#103633" stroke="#347d74" stroke-width="1.7"/><text x="480" y="178" class="main" font-size="23.7">Freeze the selected threshold</text><text x="480" y="204" class="detail" font-size="19.4">Pass unlabeled test traces to the three replay policies.</text></g>
+  <g color="#57e0cb"><g transform="translate(85 407.33) scale(0.9917)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(17 3)"><rect x="0" y="0" width="54" height="72" rx="6" stroke-opacity=".6" fill="currentColor" fill-opacity=".08"/><path d="M12 14H42M12 23H33" opacity=".6"/><path d="M15 47l8 8 16-19" stroke-width="4"/></g><g transform="translate(93 3)"><rect x="0" y="0" width="54" height="72" rx="6" stroke-opacity=".6" fill="currentColor" fill-opacity=".08"/><path d="M12 14H42M12 23H33" opacity=".6"/><path d="M15 47l8 8 16-19" stroke-width="4"/></g><g transform="translate(169 3)"><rect x="0" y="0" width="54" height="72" rx="6" stroke-opacity=".6" fill="currentColor" fill-opacity=".08"/><path d="M12 14H42M12 23H33" opacity=".6"/><path d="M17 37l19 19m0-19L17 56" stroke-width="4"/></g></g></g><text x="204" y="318" class="hero" font-size="24">Initial vote</text><text x="204" y="344" class="detail" font-size="19.4">Use the independent</text><text x="204" y="368" class="detail" font-size="19.4">first-round ballots.</text></g>
+  <g color="#8eb5ff"><g transform="translate(361 407.33) scale(0.9917)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M43 41Q43 10 74 10H161M146 2l15 8-15 8M197 39Q197 70 166 70H79M94 62L79 70l15 8" stroke-width="3"/><circle cx="43" cy="40" r="10" fill="#101b2a"/><circle cx="197" cy="40" r="10" fill="#101b2a"/><circle cx="97" cy="40" r="5" fill="currentColor" stroke="none"/><circle cx="120" cy="40" r="5" fill="currentColor" stroke="none"/><circle cx="143" cy="40" r="5" fill="currentColor" stroke="none"/></g></g><text x="480" y="318" class="hero" font-size="24">Fixed debate</text><text x="480" y="344" class="detail" font-size="19.4">Replay the fixed</text><text x="480" y="368" class="detail" font-size="19.4">number of rounds.</text></g>
+  <g color="#8eb5ff"><g transform="translate(637 407.33) scale(0.9917)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40H80C118 40 120 12 152 12H188M81 40C118 40 120 68 152 68H188" stroke-width="4"/><path d="M80 40H188" stroke-dasharray="4 5"/><circle cx="81" cy="40" r="10" fill="#101b2a"/><circle cx="81" cy="40" r="5" fill="currentColor" stroke="none"/><rect x="188" y="5" width="38" height="14" rx="6" fill="currentColor" fill-opacity=".1"/><rect x="188" y="33" width="38" height="14" rx="6" fill="currentColor" fill-opacity=".1"/><rect x="188" y="61" width="38" height="14" rx="6" fill="currentColor" fill-opacity=".1"/></g></g><text x="756" y="318" class="hero" font-size="24">Selective debate</text><text x="756" y="344" class="detail" font-size="19.26">Use the selected threshold</text><text x="756" y="368" class="detail" font-size="19.4">to decide when to stop.</text></g>
+  <g color="#8eb5ff"><rect x="128" y="553" width="704" height="88" rx="15" fill="#192e50" stroke="#466a9d" stroke-width="1.7"/><text x="480" y="593" class="main" font-size="23.7">Score decisions against the test key</text><text x="480" y="619" class="detail" font-size="19.4">Measure both accuracy and cost on the same examples.</text></g>
+  <g color="#dae8fa"><rect x="95" y="685" width="770" height="88" rx="44" fill="#dae8fa" stroke="#dae8fa" stroke-width="1.7"/><g transform="translate(122 710) scale(0.950)" stroke="#3e71bf" fill="none" stroke-linecap="round" stroke-width="3.7"><path d="M3 16v8m7-15v22m7-27v32m7-23v14m7-20v26m7-18v10"/></g><text x="518" y="725" class="inverse" font-size="25.7">Oracle diagnostic</text><text x="518" y="751" class="inverse detail" font-size="17.8">Separately replay with the key to show the effect of locking correct answers.</text></g>
 </svg>
