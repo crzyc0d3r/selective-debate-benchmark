@@ -6,6 +6,18 @@ PANEL = 5
 THRESHOLDS = {"majority": 3, "supermajority": 4, "unanimity": 5}
 
 
+def _validate_ballot(ballot: str) -> None:
+    if (not isinstance(ballot, str) or len(ballot) != PANEL
+            or any(not "A" <= answer <= "Z" for answer in ballot)):
+        raise ValueError("each ballot must contain five uppercase A-Z letters")
+
+
+def _validate_truth(truth: str) -> None:
+    if (not isinstance(truth, str) or len(truth) != 1
+            or not "A" <= truth <= "Z"):
+        raise ValueError("truth must be a single uppercase A-Z letter")
+
+
 @dataclass(frozen=True)
 class Trace:
     rounds: tuple[str, ...]
@@ -17,9 +29,7 @@ class Trace:
         if not isinstance(self.rounds, tuple) or not self.rounds:
             raise ValueError("at least the initial ballot is required")
         for ballot in self.rounds:
-            if (not isinstance(ballot, str) or len(ballot) != PANEL
-                    or any(not "A" <= answer <= "Z" for answer in ballot)):
-                raise ValueError("each ballot must contain five uppercase A-Z letters")
+            _validate_ballot(ballot)
 
 
 @dataclass(frozen=True)
@@ -29,9 +39,19 @@ class Decision:
     calls: int
     reason: str
 
+    def __post_init__(self):
+        _validate_truth(self.answer)
+        if type(self.revisions) is not int or self.revisions < 0:
+            raise ValueError("revisions must be a nonnegative integer")
+        if type(self.calls) is not int or self.calls < 0:
+            raise ValueError("calls must be a nonnegative integer")
+        if not isinstance(self.reason, str) or not self.reason.strip():
+            raise ValueError("reason must be a nonempty string")
+
 
 def tally(ballot: str) -> tuple[str, int]:
     """Break plurality ties in lexical order, independent of the seat order."""
+    _validate_ballot(ballot)
     counts = Counter(ballot)
     winner = min(counts, key=lambda key: (-counts[key], key))
     return winner, counts[winner]
@@ -44,6 +64,8 @@ def _limit(value: int):
 
 def replay(trace: Trace, policy: str, limit: int = 2, threshold: int = 4) -> Decision:
     """Only inspect an arriving round if the previous round authorized it."""
+    if not isinstance(trace, Trace):
+        raise ValueError("trace must be a Trace instance")
     _limit(limit)
     if policy not in ("vote", "fixed", "selective"):
         raise ValueError("unknown policy")
@@ -71,6 +93,9 @@ def replay(trace: Trace, policy: str, limit: int = 2, threshold: int = 4) -> Dec
 
 def oracle_only(trace: Trace, truth: str, limit: int = 2) -> Decision:
     """Diagnostic only. Lock correct seats, charge calls for unresolved seats."""
+    if not isinstance(trace, Trace):
+        raise ValueError("trace must be a Trace instance")
+    _validate_truth(truth)
     _limit(limit)
     ballot = trace.rounds[0]
     calls = PANEL
